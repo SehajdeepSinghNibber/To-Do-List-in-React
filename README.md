@@ -1,73 +1,118 @@
-# React + TypeScript + Vite
+# 📝 Todo App (React + TypeScript)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A simple and clean Todo application built using **React**, **TypeScript**, and **useState hooks**.
+You can add todos, mark them as completed, and delete them. Perfect starter project for beginners learning TS + React.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Features
 
-## React Compiler
+* ➕ Add new todos
+* ✔️ Mark todos as completed
+* ❌ Delete todos
+* ⌨️ Press **Enter** to add a todo
+* 🖊️ Clean and strongly typed with TypeScript
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## 📂 Project Structure
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
-
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
-
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```
+src/
+ ├── App.tsx        # Main React component
+ ├── App.css        # Styling
+ ├── main.tsx
+ ├── vite-env.d.ts
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+---
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+## 🛠️ Tech Stack
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+* **React**
+* **TypeScript**
+* **Vite**
+* **useState Hook**
+
+---
+
+## 📦 Installation & Setup
+
+### 1️⃣ Clone the repository
+
+```bash
+git clone <repo-url>
+cd todo-app
 ```
+
+### 2️⃣ Install dependencies
+
+```bash
+npm install
+```
+
+### 3️⃣ Start the development server
+
+```bash
+npm run dev
+```
+
+---
+
+## 📌 Usage
+
+1. Type your todo in the input box.
+2. Press **Enter** or click **Add** to add it.
+3. Tick the checkbox to mark a todo as completed.
+4. Click **delete** to remove a todo.
+
+---
+
+## 🧩 Code Overview
+
+### Todo Interface
+
+```ts
+interface Todo {
+  id: number;
+  text: string;
+  completed: boolean;
+}
+```
+
+### Adding a Todo
+
+```ts
+const addTodo = () => {
+  if (!input.trim()) return;
+
+  const item: Todo = {
+    id: Date.now(),
+    text: input,
+    completed: false
+  };
+
+  setTodo(prev => [...prev, item]);
+  setInput("");
+};
+```
+
+---
+
+## 📷 Preview (if you add screenshots)
+
+*(Add screenshot here – optional)*
+
+---
+
+## 🤝 Contributing
+
+Feel free to fork, modify, and submit pull requests.
+
+---
+
+## 📄 License
+
+This project is open-source and available under the MIT License.
+
+---
