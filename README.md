@@ -99,12 +99,6 @@ const addTodo = () => {
 
 ---
 
-## 📷 Preview (if you add screenshots)
-
-*(Add screenshot here – optional)*
-
----
-
 ## 🤝 Contributing
 
 Feel free to fork, modify, and submit pull requests.
